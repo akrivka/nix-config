@@ -13,16 +13,14 @@
 
   # Install AISLE specific packages via homebrew
   homebrew = {
+    # Notion and Slack are installed as root-managed apps outside Homebrew.
     casks = [
       "cursor"
       "orbstack"
-      "notion"
-      "slack"
       "gcloud-cli"
-      "linear-linear"
+      "linear"
     ];
     brews = [
-      "rustup"
       "dbmate"
       "awscli"
       "postgresql@17"

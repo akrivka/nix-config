@@ -19,15 +19,17 @@
 
   environment.shells = with pkgs; [
     bashInteractive
-    fish
-    zsh
+  ];
+
+  # GUI apps start with a minimal PATH, and nix-darwin replaces macOS's
+  # path_helper initialization. Keep Homebrew commands available in all shells.
+  environment.systemPath = [
+    "/opt/homebrew/bin"
+    "/opt/homebrew/sbin"
   ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
   nixpkgs.config.allowUnfree = true;
-
-  # Enable alternative shell support in nix-darwin.
-  programs.fish.enable = true;
 
   # Enable flakes
   nix.settings.experimental-features = "nix-command flakes";
@@ -52,6 +54,7 @@
       "lazygit"
       "ffmpeg"
       "rustup"
+      "fwdcloudsec/granted/granted"
       #"bitwarden"
     ];
     casks = [
@@ -63,8 +66,6 @@
       "raycast"
       "visual-studio-code"
       "karabiner-elements"
-      "notion"
-      "slack"
       # i3-like tiling window manager for macOS
       # "nikitabobko/tap/aerospace"
     ];
@@ -75,6 +76,7 @@
     taps = [
       "nikitabobko/tap"
       "oven-sh/bun"
+      "fwdcloudsec/granted"
     ];
   };
 
@@ -87,8 +89,6 @@
   # Define the existing macOS user so that Home-Manager can infer the correct
   # home directory path (required for the `home.homeDirectory` option).
   users.users.adam.home = "/Users/adam";
-  # Make Fish the default login shell for the user.
-  users.users.adam.shell = pkgs.fish;
   users.users.adam.uid = 501;
   users.knownUsers = [ "adam" ];
 

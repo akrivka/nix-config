@@ -8,6 +8,8 @@
       "discord"
       "cursor"
       "orbstack"
+      "notion"
+      "slack"
     ];
     brews = [
     ];
